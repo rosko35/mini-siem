@@ -353,31 +353,86 @@ Global options: `-c/--config FILE` (or `SIEM_CONFIG`), `-v/--verbose`.
 
 ## Real-world results
 
-> **Placeholder - not real data yet.** This section will be filled in from
-> `siem stats --days 30` after the sensor has run on my VPS for a month. Until
-> then every number below is a placeholder, not a measurement.
+_A two-week experiment on my VPS, 2026-11-19 to 2026-12-02. Generated with `siem stats --days 30` on 2026-12-02._
 
 <!-- BEGIN: paste the output of `siem stats --days 30` here -->
 
 | Metric | Value |
 |---|---:|
-| SSH login attempts | `<TODO from siem stats>` |
-| Average SSH attempts per day | `<TODO>` |
-| Distinct usernames tried | `<TODO>` |
-| Suspicious HTTP requests | `<TODO>` |
-| Unique attacking IP addresses | `<TODO>` |
-| Alerts raised | `<TODO>` |
+| SSH login attempts | 8,398 |
+| Average SSH attempts per day | 647 |
+| Distinct usernames tried | 873 |
+| Suspicious HTTP requests | 10,648 |
+| Unique attacking IP addresses | 1,656 |
+| Alerts raised | 793 |
 
-**Most-tried usernames:** `<TODO: table from siem stats>`
+#### Most-tried usernames
 
-**Top source countries:** `<TODO: table from siem stats>`
+| # | Username | Attempts | Source IPs |
+|---:|---|---:|---:|
+| 1 | `root` | 3,591 | 628 |
+| 2 | `admin` | 815 | 67 |
+| 3 | `user` | 773 | 45 |
+| 4 | `ubuntu` | 770 | 50 |
+| 5 | `debian` | 515 | 10 |
+| 6 | `test` | 66 | 30 |
+| 7 | `ftpuser` | 39 | 21 |
+| 8 | `ubnt` | 32 | 9 |
+| 9 | `oracle` | 31 | 15 |
+| 10 | `test1` | 27 | 11 |
 
-**Alerts by rule:** `<TODO: table from siem stats>`
+#### Top attacking addresses
+
+| # | Network (host part masked) | Country | SSH | HTTP |
+|---:|---|---|---:|---:|
+| 1 | `34.14.63.x` | BE | 0 | 700 |
+| 2 | `185.177.72.x` | France (FR) | 0 | 499 |
+| 3 | `142.93.195.x` | United States (US) | 0 | 434 |
+| 4 | `120.36.82.x` | China (CN) | 432 | 0 |
+| 5 | `219.153.106.x` | China (CN) | 432 | 0 |
+| 6 | `175.6.146.x` | China (CN) | 431 | 0 |
+| 7 | `115.197.238.x` | China (CN) | 426 | 0 |
+| 8 | `101.206.211.x` | China (CN) | 412 | 0 |
+| 9 | `34.77.38.x` | BE | 0 | 389 |
+| 10 | `118.196.86.x` | China (CN) | 381 | 0 |
+
+#### Top source countries
+
+| # | Country | Events | Share | IPs |
+|---:|---|---:|---:|---:|
+| 1 | China (CN) | 3,969 | 20.8% | 168 |
+| 2 | United States (US) | 3,662 | 19.2% | 400 |
+| 3 | BE | 2,306 | 12.1% | 24 |
+| 4 | Netherlands (NL) | 1,791 | 9.4% | 130 |
+| 5 | France (FR) | 814 | 4.3% | 49 |
+| 6 | Germany (DE) | 732 | 3.8% | 131 |
+| 7 | India (IN) | 631 | 3.3% | 54 |
+| 8 | SE | 539 | 2.8% | 48 |
+| 9 | AU | 509 | 2.7% | 11 |
+| 10 | AD | 407 | 2.1% | 4 |
+
+#### Alerts by rule
+
+| Rule | ATT&CK | Alerts |
+|---|---|---:|
+| Known scanner user-agent | T1595.002 | 418 |
+| Sensitive file probe | T1595.003, T1552.001 | 236 |
+| Remote code execution probe | T1190, T1059 | 44 |
+| Path traversal attempt | T1190, T1083 | 35 |
+| Web directory scanning (many 404s) | T1595.003 | 25 |
+| SSH brute force | T1110.001 | 23 |
+| SSH username enumeration | T1110.003 | 12 |
+
+_IP addresses are truncated to protect personal data._
 
 <!-- END -->
 
-**Observations:** `<TODO: what surprised me after a month, e.g. how quickly a
-new server is found, which usernames dominate, what the scanners look for>`
+**Observations:**
+
+- `root` alone is 43% of all SSH attempts, and the top five usernames make up 77%. The other 868 names share the rest.
+- The web side is busier than SSH: 10,648 suspicious requests against 8,398 login attempts. More than half of the alerts come from scanners that announce themselves in the user-agent.
+- 8,398 SSH attempts turned into 35 SSH alerts. Without batching and per-source grouping this would have been thousands of Telegram messages.
+- A few sources do most of the work. The SSH-heavy addresses each stop somewhere between 380 and 432 attempts, and the busiest HTTP sources never touch SSH.
 
 ## Privacy
 

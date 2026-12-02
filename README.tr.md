@@ -367,30 +367,86 @@ Genel seçenekler: `-c/--config FILE` (veya `SIEM_CONFIG`), `-v/--verbose`.
 
 ## Gerçek dünya sonuçları
 
-> **Yer tutucu - henüz gerçek veri değil.** Bu bölüm, sensör VPS'imde bir ay
-> çalıştıktan sonra `siem stats --days 30` çıktısıyla doldurulacak. O zamana
-> kadar aşağıdaki her sayı bir ölçüm değil, yer tutucudur.
+_VPS'imde iki haftalık bir deney, 2026-11-19 ile 2026-12-02 arası. 2026-12-02'de `siem stats --days 30` ile üretildi._
 
 <!-- BEGIN: paste the output of `siem stats --days 30` here -->
 
 | Metrik | Değer |
 |---|---:|
-| SSH giriş denemeleri | `<TODO from siem stats>` |
-| Günlük ortalama SSH denemesi | `<TODO>` |
-| Denenen farklı kullanıcı adları | `<TODO>` |
-| Şüpheli HTTP istekleri | `<TODO>` |
-| Benzersiz saldırgan IP adresleri | `<TODO>` |
-| Üretilen alarmlar | `<TODO>` |
+| SSH giriş denemeleri | 8,398 |
+| Günlük ortalama SSH denemesi | 647 |
+| Denenen farklı kullanıcı adları | 873 |
+| Şüpheli HTTP istekleri | 10,648 |
+| Benzersiz saldırgan IP adresleri | 1,656 |
+| Üretilen alarmlar | 793 |
 
-**En çok denenen kullanıcı adları:** `<TODO: table from siem stats>`
+#### En çok denenen kullanıcı adları
 
-**En çok saldırı gelen ülkeler:** `<TODO: table from siem stats>`
+| # | Kullanıcı adı | Deneme | Kaynak IP |
+|---:|---|---:|---:|
+| 1 | `root` | 3,591 | 628 |
+| 2 | `admin` | 815 | 67 |
+| 3 | `user` | 773 | 45 |
+| 4 | `ubuntu` | 770 | 50 |
+| 5 | `debian` | 515 | 10 |
+| 6 | `test` | 66 | 30 |
+| 7 | `ftpuser` | 39 | 21 |
+| 8 | `ubnt` | 32 | 9 |
+| 9 | `oracle` | 31 | 15 |
+| 10 | `test1` | 27 | 11 |
 
-**Kurala göre alarmlar:** `<TODO: table from siem stats>`
+#### En çok saldıran adresler
+
+| # | Ağ (host kısmı maskeli) | Ülke | SSH | HTTP |
+|---:|---|---|---:|---:|
+| 1 | `34.14.63.x` | BE | 0 | 700 |
+| 2 | `185.177.72.x` | France (FR) | 0 | 499 |
+| 3 | `142.93.195.x` | United States (US) | 0 | 434 |
+| 4 | `120.36.82.x` | China (CN) | 432 | 0 |
+| 5 | `219.153.106.x` | China (CN) | 432 | 0 |
+| 6 | `175.6.146.x` | China (CN) | 431 | 0 |
+| 7 | `115.197.238.x` | China (CN) | 426 | 0 |
+| 8 | `101.206.211.x` | China (CN) | 412 | 0 |
+| 9 | `34.77.38.x` | BE | 0 | 389 |
+| 10 | `118.196.86.x` | China (CN) | 381 | 0 |
+
+#### En çok saldırı gelen ülkeler
+
+| # | Ülke | Olay | Pay | IP |
+|---:|---|---:|---:|---:|
+| 1 | China (CN) | 3,969 | 20.8% | 168 |
+| 2 | United States (US) | 3,662 | 19.2% | 400 |
+| 3 | BE | 2,306 | 12.1% | 24 |
+| 4 | Netherlands (NL) | 1,791 | 9.4% | 130 |
+| 5 | France (FR) | 814 | 4.3% | 49 |
+| 6 | Germany (DE) | 732 | 3.8% | 131 |
+| 7 | India (IN) | 631 | 3.3% | 54 |
+| 8 | SE | 539 | 2.8% | 48 |
+| 9 | AU | 509 | 2.7% | 11 |
+| 10 | AD | 407 | 2.1% | 4 |
+
+#### Kurala göre alarmlar
+
+| Kural | ATT&CK | Alarm |
+|---|---|---:|
+| Known scanner user-agent | T1595.002 | 418 |
+| Sensitive file probe | T1595.003, T1552.001 | 236 |
+| Remote code execution probe | T1190, T1059 | 44 |
+| Path traversal attempt | T1190, T1083 | 35 |
+| Web directory scanning (many 404s) | T1595.003 | 25 |
+| SSH brute force | T1110.001 | 23 |
+| SSH username enumeration | T1110.003 | 12 |
+
+_IP adresleri kişisel veriyi korumak için kısaltılmıştır._
 
 <!-- END -->
 
-**Gözlemler:** `<TODO: bir ay sonra beni neyin şaşırttığı; örn. yeni bir sunucunun ne kadar çabuk bulunduğu, hangi kullanıcı adlarının öne çıktığı, tarayıcıların neleri aradığı>`
+**Gözlemler:**
+
+- SSH denemelerinin %43'ü tek başına `root`; ilk beş kullanıcı adı toplamın %77'si. Kalan 868 ad gerisini paylaşıyor.
+- Web tarafı SSH'tan daha hareketli: 8.398 giriş denemesine karşı 10.648 şüpheli istek. Alarmların yarısından fazlası, kendini user-agent'ında belli eden tarayıcılardan geliyor.
+- 8.398 SSH denemesi 35 SSH alarmına dönüştü. Toplu gönderim ve kaynağa göre gruplama olmasaydı bu, binlerce Telegram mesajı olurdu.
+- İşin çoğunu birkaç kaynak yapıyor. SSH'a yüklenen adreslerin her biri 380 ile 432 deneme arasında duruyor; en yoğun HTTP kaynakları SSH'a hiç dokunmuyor.
 
 ## Gizlilik
 
