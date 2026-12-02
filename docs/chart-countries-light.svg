@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="352" viewBox="0 0 760 352" role="img" aria-label="Suspicious events by source country">
+<title>Suspicious events by source country, Share of the total, top ten countries, 2026-11-19 to 2026-12-02</title>
+<text x="8" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1f2328">Suspicious events by source country</text>
+<text x="8" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">Share of the total, top ten countries, 2026-11-19 to 2026-12-02</text>
+<text x="126" y="78.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">China</text>
+<path d="M138.0,70.0h546.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-546.0z" fill="#257de0"/>
+<text x="696.0" y="78.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">20.8%</text>
+<text x="126" y="106.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">United States</text>
+<path d="M138.0,98.0h503.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-503.7z" fill="#257de0"/>
+<text x="653.7" y="106.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">19.2%</text>
+<text x="126" y="134.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">Belgium</text>
+<path d="M138.0,126.0h316.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-316.0z" fill="#257de0"/>
+<text x="466.0" y="134.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">12.1%</text>
+<text x="126" y="162.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">Netherlands</text>
+<path d="M138.0,154.0h244.6a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-244.6z" fill="#257de0"/>
+<text x="394.6" y="162.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">9.4%</text>
+<text x="126" y="190.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">France</text>
+<path d="M138.0,182.0h109.7a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-109.7z" fill="#257de0"/>
+<text x="259.7" y="190.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">4.3%</text>
+<text x="126" y="218.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">Germany</text>
+<path d="M138.0,210.0h96.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-96.5z" fill="#257de0"/>
+<text x="246.5" y="218.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">3.8%</text>
+<text x="126" y="246.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">India</text>
+<path d="M138.0,238.0h83.3a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-83.3z" fill="#257de0"/>
+<text x="233.3" y="246.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">3.3%</text>
+<text x="126" y="274.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">Sweden</text>
+<path d="M138.0,266.0h70.0a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-70.0z" fill="#257de0"/>
+<text x="220.0" y="274.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">2.8%</text>
+<text x="126" y="302.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">Australia</text>
+<path d="M138.0,294.0h67.4a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-67.4z" fill="#257de0"/>
+<text x="217.4" y="302.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">2.7%</text>
+<text x="126" y="330.0" dy="0.35em" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">Andorra</text>
+<path d="M138.0,322.0h51.5a4,4 0 0 1 4,4v8.0a4,4 0 0 1 -4,4h-51.5z" fill="#257de0"/>
+<text x="201.5" y="330.0" dy="0.35em" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e">2.1%</text>
+<line x1="138" y1="62" x2="138" y2="346" stroke="#d1d9e0" stroke-width="1"/>
+</svg>

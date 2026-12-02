@@ -6,17 +6,8 @@ import ipaddress
 import time
 from datetime import UTC, datetime
 
+from .countries import COUNTRY_NAMES
 from .storage import SQLiteStorage
-
-# The standard library has no country names; label the usual suspects, show ISO codes
-# for everything else.
-_COUNTRY = {
-    "CN": "China", "US": "United States", "RU": "Russia", "BR": "Brazil",
-    "IN": "India", "DE": "Germany", "NL": "Netherlands", "FR": "France",
-    "GB": "United Kingdom", "VN": "Vietnam", "KR": "South Korea", "ID": "Indonesia",
-    "SG": "Singapore", "HK": "Hong Kong", "TW": "Taiwan", "JP": "Japan",
-    "TR": "Türkiye", "UA": "Ukraine", "IR": "Iran", "BG": "Bulgaria", "RO": "Romania",
-}  # fmt: skip
 
 
 def mask_ip(ip: str) -> str:
@@ -40,7 +31,8 @@ def _md(text: object) -> str:
 def _country(code: str | None) -> str:
     if not code or code == "??":
         return "Unknown"
-    return f"{_COUNTRY.get(code, code)} ({code})" if code in _COUNTRY else code
+    name = COUNTRY_NAMES.get(code)
+    return f"{name} ({code})" if name else code
 
 
 def render_markdown(

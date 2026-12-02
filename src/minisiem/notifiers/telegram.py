@@ -118,7 +118,11 @@ class TelegramNotifier(Notifier):
             lines.append(f"\n… and {extra} more" + (f": {summary}" if summary else ""))
         text = "\n".join(lines)
         if len(text) > MAX_TEXT:
-            text = text[: MAX_TEXT - 20] + "\n…(truncated)"
+            # Cut at a line break: every tag and entity is closed on its own line, so the
+            # result stays valid HTML. A cut inside "<code>" or "&amp;" makes Telegram
+            # reject the whole message with HTTP 400.
+            cut = max(text.rfind("\n", 0, MAX_TEXT - 20), 0)
+            text = text[:cut] + "\n…(truncated)"
         return text
 
     async def _post(self, text: str, attempts: int = 3) -> bool:

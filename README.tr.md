@@ -17,14 +17,9 @@ Bunu küçük bir VPS'te, canlı bir web sitesinin yanında çalıştırıyorum.
 güvenlik duvarına asla dokunmaz, hiçbir public port açmaz ve sıkı CPU ve bellek
 limitleriyle çalışır.
 
-<!-- DEMO: replace with a real recording, e.g. docs/demo.gif (dashboard + Telegram alert) -->
-> **Demo GIF yer tutucusu** - `docs/demo.gif`: log üreteci çalışırken dolan dashboard.
+![mini-siem dashboard: saldırı haritası, saatlik aktivite, en çok saldıran IP'ler ve en çok denenen kullanıcı adları](docs/dashboard.png)
 
-<!-- SCREENSHOT: replace with docs/dashboard.png -->
-> **Ekran görüntüsü yer tutucusu** - `docs/dashboard.png`: saldırı haritası, saatlik grafik, en çok saldıran IP'ler ve kullanıcı adlarının olduğu dashboard.
-
-<!-- SCREENSHOT: replace with docs/telegram.png -->
-> **Ekran görüntüsü yer tutucusu** - `docs/telegram.png`: toplu (batch) bir Telegram alarmı.
+_Demo modundaki dashboard. Adresler dokümantasyon aralıklarından geliyor, ülkeler uydurma (`demo/demo-geo.yml`)._
 
 ---
 
@@ -369,6 +364,23 @@ Genel seçenekler: `-c/--config FILE` (veya `SIEM_CONFIG`), `-v/--verbose`.
 
 _VPS'imde iki haftalık bir deney, 2026-11-19 ile 2026-12-02 arası. 2026-12-02'de `siem stats --days 30` ile üretildi._
 
+Grafikler aşağıdaki tablolardan `tools/make_charts.py` ile çizildi.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/chart-usernames-dark.svg">
+  <img alt="Çubuk grafik: en çok denenen SSH kullanıcı adları, 3.591 denemeyle root açık ara önde" src="docs/chart-usernames-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/chart-alerts-dark.svg">
+  <img alt="Çubuk grafik: kurala göre alarmlar, 418 ile bilinen tarayıcı user-agent'ı ilk sırada" src="docs/chart-alerts-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/chart-countries-dark.svg">
+  <img alt="Çubuk grafik: ülkelere göre şüpheli olay payı, Çin %20,8 ve ABD %19,2 ile ilk sırada" src="docs/chart-countries-light.svg">
+</picture>
+
 <!-- BEGIN: paste the output of `siem stats --days 30` here -->
 
 | Metrik | Değer |
@@ -399,7 +411,7 @@ _VPS'imde iki haftalık bir deney, 2026-11-19 ile 2026-12-02 arası. 2026-12-02'
 
 | # | Ağ (host kısmı maskeli) | Ülke | SSH | HTTP |
 |---:|---|---|---:|---:|
-| 1 | `34.14.63.x` | BE | 0 | 700 |
+| 1 | `34.14.63.x` | Belgium (BE) | 0 | 700 |
 | 2 | `185.177.72.x` | France (FR) | 0 | 499 |
 | 3 | `142.93.195.x` | United States (US) | 0 | 434 |
 | 4 | `120.36.82.x` | China (CN) | 432 | 0 |
@@ -407,7 +419,7 @@ _VPS'imde iki haftalık bir deney, 2026-11-19 ile 2026-12-02 arası. 2026-12-02'
 | 6 | `175.6.146.x` | China (CN) | 431 | 0 |
 | 7 | `115.197.238.x` | China (CN) | 426 | 0 |
 | 8 | `101.206.211.x` | China (CN) | 412 | 0 |
-| 9 | `34.77.38.x` | BE | 0 | 389 |
+| 9 | `34.77.38.x` | Belgium (BE) | 0 | 389 |
 | 10 | `118.196.86.x` | China (CN) | 381 | 0 |
 
 #### En çok saldırı gelen ülkeler
@@ -416,14 +428,14 @@ _VPS'imde iki haftalık bir deney, 2026-11-19 ile 2026-12-02 arası. 2026-12-02'
 |---:|---|---:|---:|---:|
 | 1 | China (CN) | 3,969 | 20.8% | 168 |
 | 2 | United States (US) | 3,662 | 19.2% | 400 |
-| 3 | BE | 2,306 | 12.1% | 24 |
+| 3 | Belgium (BE) | 2,306 | 12.1% | 24 |
 | 4 | Netherlands (NL) | 1,791 | 9.4% | 130 |
 | 5 | France (FR) | 814 | 4.3% | 49 |
 | 6 | Germany (DE) | 732 | 3.8% | 131 |
 | 7 | India (IN) | 631 | 3.3% | 54 |
-| 8 | SE | 539 | 2.8% | 48 |
-| 9 | AU | 509 | 2.7% | 11 |
-| 10 | AD | 407 | 2.1% | 4 |
+| 8 | Sweden (SE) | 539 | 2.8% | 48 |
+| 9 | Australia (AU) | 509 | 2.7% | 11 |
+| 10 | Andorra (AD) | 407 | 2.1% | 4 |
 
 #### Kurala göre alarmlar
 
@@ -548,7 +560,7 @@ src/minisiem/
   stats.py       siem stats
   cli.py         command line
 rules/           detection rules (YAML)
-tools/           sample log generator
+tools/           sample log generator, README charts
 deploy/          systemd unit and install script
 ```
 

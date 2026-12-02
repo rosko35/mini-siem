@@ -249,7 +249,7 @@ class SQLiteStorage:
             " SUM(CASE WHEN type = 'http_request' THEN 1 ELSE 0 END) AS http,"
             " MIN(ts) AS first_seen, MAX(ts) AS last_seen"
             " FROM events WHERE ts >= ? AND suspicious = 1 AND src_ip IS NOT NULL"
-            " GROUP BY src_ip ORDER BY count DESC, ip LIMIT ?",
+            " GROUP BY src_ip ORDER BY ssh + http DESC, count DESC, ip LIMIT ?",
             (since, limit),
         )
         for r in rows:

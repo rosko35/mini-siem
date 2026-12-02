@@ -15,14 +15,9 @@ I run it next to a production website on a small VPS, so it is built to be a
 **read-only guest**: it never touches nginx, sshd or the firewall, never opens a
 public port and runs with tight CPU and memory limits.
 
-<!-- DEMO: replace with a real recording, e.g. docs/demo.gif (dashboard + Telegram alert) -->
-> **Demo GIF placeholder** - `docs/demo.gif`: dashboard filling up while the log generator runs.
+![mini-siem dashboard: attack map, hourly activity, top attacking IPs and most-tried usernames](docs/dashboard.png)
 
-<!-- SCREENSHOT: replace with docs/dashboard.png -->
-> **Screenshot placeholder** - `docs/dashboard.png`: dashboard with attack map, hourly chart, top IPs and usernames.
-
-<!-- SCREENSHOT: replace with docs/telegram.png -->
-> **Screenshot placeholder** - `docs/telegram.png`: a batched Telegram alert.
+_The dashboard in demo mode. The addresses come from documentation ranges and the countries are made up (`demo/demo-geo.yml`)._
 
 ---
 
@@ -355,6 +350,23 @@ Global options: `-c/--config FILE` (or `SIEM_CONFIG`), `-v/--verbose`.
 
 _A two-week experiment on my VPS, 2026-11-19 to 2026-12-02. Generated with `siem stats --days 30` on 2026-12-02._
 
+The charts are drawn from the tables below with `tools/make_charts.py`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/chart-usernames-dark.svg">
+  <img alt="Bar chart: most-tried SSH usernames, root far ahead with 3,591 attempts" src="docs/chart-usernames-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/chart-alerts-dark.svg">
+  <img alt="Bar chart: alerts by rule, known scanner user-agent first with 418" src="docs/chart-alerts-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/chart-countries-dark.svg">
+  <img alt="Bar chart: share of suspicious events by country, China 20.8% and United States 19.2% first" src="docs/chart-countries-light.svg">
+</picture>
+
 <!-- BEGIN: paste the output of `siem stats --days 30` here -->
 
 | Metric | Value |
@@ -385,7 +397,7 @@ _A two-week experiment on my VPS, 2026-11-19 to 2026-12-02. Generated with `siem
 
 | # | Network (host part masked) | Country | SSH | HTTP |
 |---:|---|---|---:|---:|
-| 1 | `34.14.63.x` | BE | 0 | 700 |
+| 1 | `34.14.63.x` | Belgium (BE) | 0 | 700 |
 | 2 | `185.177.72.x` | France (FR) | 0 | 499 |
 | 3 | `142.93.195.x` | United States (US) | 0 | 434 |
 | 4 | `120.36.82.x` | China (CN) | 432 | 0 |
@@ -393,7 +405,7 @@ _A two-week experiment on my VPS, 2026-11-19 to 2026-12-02. Generated with `siem
 | 6 | `175.6.146.x` | China (CN) | 431 | 0 |
 | 7 | `115.197.238.x` | China (CN) | 426 | 0 |
 | 8 | `101.206.211.x` | China (CN) | 412 | 0 |
-| 9 | `34.77.38.x` | BE | 0 | 389 |
+| 9 | `34.77.38.x` | Belgium (BE) | 0 | 389 |
 | 10 | `118.196.86.x` | China (CN) | 381 | 0 |
 
 #### Top source countries
@@ -402,14 +414,14 @@ _A two-week experiment on my VPS, 2026-11-19 to 2026-12-02. Generated with `siem
 |---:|---|---:|---:|---:|
 | 1 | China (CN) | 3,969 | 20.8% | 168 |
 | 2 | United States (US) | 3,662 | 19.2% | 400 |
-| 3 | BE | 2,306 | 12.1% | 24 |
+| 3 | Belgium (BE) | 2,306 | 12.1% | 24 |
 | 4 | Netherlands (NL) | 1,791 | 9.4% | 130 |
 | 5 | France (FR) | 814 | 4.3% | 49 |
 | 6 | Germany (DE) | 732 | 3.8% | 131 |
 | 7 | India (IN) | 631 | 3.3% | 54 |
-| 8 | SE | 539 | 2.8% | 48 |
-| 9 | AU | 509 | 2.7% | 11 |
-| 10 | AD | 407 | 2.1% | 4 |
+| 8 | Sweden (SE) | 539 | 2.8% | 48 |
+| 9 | Australia (AU) | 509 | 2.7% | 11 |
+| 10 | Andorra (AD) | 407 | 2.1% | 4 |
 
 #### Alerts by rule
 
@@ -529,7 +541,7 @@ src/minisiem/
   stats.py       siem stats
   cli.py         command line
 rules/           detection rules (YAML)
-tools/           sample log generator
+tools/           sample log generator, README charts
 deploy/          systemd unit and install script
 ```
 

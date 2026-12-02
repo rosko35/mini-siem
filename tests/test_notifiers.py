@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import re
 from datetime import UTC, datetime
 
 import httpx
@@ -220,3 +221,19 @@ def test_console_notifier_logs(caplog):
     with caplog.at_level(logging.INFO, logger="minisiem.alerts"):
         asyncio.run(ConsoleNotifier().send(alert()))
     assert "ALERT HIGH ssh-bruteforce (NL): 5 failures [T1110.001]" in caplog.text
+
+
+def test_long_message_is_truncated_at_a_line_break():
+    """Telegram rejects HTML with an unclosed tag or a broken entity, so truncation must
+    never cut through "<code>...</code>" or "&amp;"."""
+    n = TelegramNotifier(TOKEN, "-100123", hostname="web1", max_per_message=30)
+    long = "/search?q=" + "&<x>" * 200
+    shown = [alert(msg=long, key=f"203.0.113.{i}") for i in range(30)]
+    text = n.format(shown, [])
+    assert len(text) <= 4000
+    assert text.endswith("\n…(truncated)")
+    body = text.removesuffix("\n…(truncated)")
+    for tag in ("b", "code", "i"):
+        assert body.count(f"<{tag}>") == body.count(f"</{tag}>")
+    # no half-written entity at the cut
+    assert not re.search(r"&[a-z]*$", body)
